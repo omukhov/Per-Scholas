@@ -1,0 +1,45 @@
+
+body {
+    background-color: lightblue;
+}
+
+h1 {
+    margin-left: 20px;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.element {
+    width: 25%;
+    margin: 20px;
+    height: 400px;
+    border: 1px solid #000;
+    display: flex;
+    align-items: flex-end;
+}
+
+.element:nth-child(odd) {
+    background-image: url("man.webp");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.element:nth-child(even) {
+    background-image: url("woman.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.phrase {
+    padding: 10px;
+    height: 35px;
+    background-color: #fff;
+    border: 1px solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
