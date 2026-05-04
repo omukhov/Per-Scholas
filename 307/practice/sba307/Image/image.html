@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Image</title>
+    <style>
+        
+        .psychic-button {
+            background-color: pink;
+            color: #fff;
+        }
+
+        .psychic-button:hover {
+            color: #fff;
+        }
+
+        td a {
+            text-decoration: none;
+            color: #80DAEB;
+        }
+
+        td a:hover {
+            color: #80DAEB;
+        }
+
+        .gif {
+            display: none;
+            width: 200px;
+        }
+
+        #toggle:checked + .btn + .gif {
+            display: block;
+        }
+        
+  </style>
+</head>
+<body class="container">
+    <div style="margin-bottom:50px; margin-top:50px">
+        <a 
+            style="
+                text-decoration: none; 
+                color: black; 
+                font-size: 20pt; 
+                font-family: 'Courier New', Courier, monospace;" 
+            href="../sba307.html">
+                <i class="bi bi-arrow-left-circle-fill"></i>
+                Go back
+        </a>
+    </div>
+
+   <div class=" d-flex mt-5">
+         <div>
+            <img src="./mewtwo.avif" alt="mewtwo">
+        </div>
+
+        <div class="ms-5">
+            <h1 class="mb-4">Data</h1>
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <td>National №</td>
+                        <td>0150</td>
+                    </tr>
+                    <tr>
+                        <td>Type</td>
+                        
+                        <td>
+                            <input type="checkbox" id="toggle" hidden>
+                            <label for="toggle" class="btn psychic-button">
+                                    Psychic
+                            </label>
+                            <img class="gif mt-3" src="./giphy.gif" alt="gif mewtwo">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Species</td>
+                        <td>Genetic Pokémon</td>
+                    </tr>
+                    <tr>
+                        <td>Height</td>
+                        <td>2.0 m (6′07″)</td>
+                    </tr>
+                    <tr>
+                        <td>Weight</td>
+                        <td>122.0 kg (269.0 lbs)</td>
+                    </tr>
+                    <tr>
+                        <td>Abilities</td>
+                        <td>
+                            1. <a href="https://pokemondb.net/ability/pressure">Pressure</a> 
+                            <br>
+                            <a href="https://pokemondb.net/ability/unnerve">Unnerve (hidden ability)</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+   </div>
+</body>
+</html>

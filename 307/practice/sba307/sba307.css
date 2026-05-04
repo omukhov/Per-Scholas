@@ -1,0 +1,41 @@
+.buttons {
+    height: 70px;
+    width: 100px;
+}
+
+.buttons-primary {
+    animation-name: firstButtonAnimation;
+    animation-duration: 6s;
+}
+
+.buttons-success {
+    position: relative;
+    animation-name: secondButtonAnimation;
+    animation-duration: 6s;
+}
+
+.buttons-container {
+    display: flex;
+    gap: 80px;
+}
+
+@keyframes firstButtonAnimation {
+    to {background-color: #80DAEB;}
+}
+
+@keyframes secondButtonAnimation {
+    0%   {background-color:red; left:0px; top:0px;}
+    25%  {background-color:yellow; left:300px; top:0px;}
+    50%  {background-color:blue; left:300px; top:300px;}
+    75%  {background-color:green; left:0px; top:300px;}
+    100% {background-color:greenyellow; left:0px; top:0px;}
+}
+
+.runaway {
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.runaway:hover {
+  transform: translate(80px, -40px);
+}
