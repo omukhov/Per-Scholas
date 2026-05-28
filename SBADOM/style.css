@@ -1,0 +1,20 @@
+body {
+  background-color: grey;
+}
+
+#containerSort {
+  height: 400px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  gap: 5px;
+
+  margin-top: 50px;
+}
+
+.bar {
+  width: 30px;
+  background: #00bfff;
+}
