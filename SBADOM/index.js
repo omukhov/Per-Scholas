@@ -7,7 +7,6 @@ const arraySizeInput = document.getElementById("arraySize");
 const form = document.querySelector("form");
 const colorSelect = document.getElementById("colors");
 const sortName = document.createElement("div");
-// Use the DocumentFragment interface or HTML templating with the cloneNode method to create templated content.
 
 const algorithms = {
   bubble: bubbleSort,
@@ -26,29 +25,30 @@ function changeColor() {
   // Get get next element select choise
   const realSelect = label.nextElementSibling;
 
-  const bars = document.querySelectorAll(".bar");
-
-  // Iterate over a collection of elements to accomplish some task.
-  bars.forEach((bar) => {
-    bar.style.background = realSelect.value;
-  });
+  return realSelect.value;
 }
 
 function renderArray(arr) {
   // Modify the HTML or text content of at least one element in response to user interaction using innerHTML, innerText, or textContent.
   container.innerHTML = "";
 
+  // Use the DocumentFragment interface or HTML templating with the cloneNode method to create templated content.
+  const fragment = document.createDocumentFragment();
+
+  const color = changeColor();
+
+  // Iterate over a collection of elements to accomplish some task.
   for (let i = 0; i < arr.length; i++) {
     // Create at least one element using createElement.
     const bar = document.createElement("div");
     // Modify the style and/or CSS classes of an element in response to user interactions using the style or classList properties.
     bar.classList.add("bar");
     bar.style.height = arr[i] + "px";
-    changeColor();
-
+    bar.style.background = color;
     // Use appendChild and/or prepend to add new elements to the DOM.
-    container.appendChild(bar);
+    fragment.appendChild(bar);
   }
+  container.appendChild(fragment);
 }
 
 function generateRandomArray(size) {
@@ -79,7 +79,19 @@ let arr = [100, 50, 300, 200, 150];
 
 renderArray(arr);
 
+// Register at least two different event listeners and create the associated event handler functions.
+arraySizeInput.addEventListener("change", () => {
+  const size = Number(arraySizeInput.value);
+  if (size > 30 || !size || size <= 10) {
+    alert("Invalid input");
+    startBtn.disabled = false;
+    return;
+  }
+});
+
+// Register at least two different event listeners and create the associated event handler functions.
 startBtn.addEventListener("click", () => {
+  // Modify at least one attribute of an element in response to user interaction.
   startBtn.disabled = true;
 
   const selected = sortsSelect.value;
@@ -87,12 +99,6 @@ startBtn.addEventListener("click", () => {
   addSortName(selected);
 
   sortName.textContent = `${sortsSelect.value} sort`;
-
-  if (size > 30 || !size || size <= 10) {
-    alert("Invalid input");
-    startBtn.disabled = false;
-    return;
-  }
 
   arr = generateRandomArray(size);
   renderArray(arr);
