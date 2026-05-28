@@ -62,6 +62,7 @@ function generateRandomArray(size) {
 }
 
 function sleep(ms) {
+  // Use at least two Browser Object Model (BOM) properties or methods.
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
@@ -82,7 +83,9 @@ renderArray(arr);
 // Register at least two different event listeners and create the associated event handler functions.
 arraySizeInput.addEventListener("change", () => {
   const size = Number(arraySizeInput.value);
+  // Include at least one form and/or input with DOM event-based validation. (This can be the same form or input as the one above, but should include event-based validation in addition to the HTML attribute validation.)
   if (size > 30 || !size || size <= 10) {
+    // Use at least two Browser Object Model (BOM) properties or methods.
     alert("Invalid input");
     startBtn.disabled = false;
     return;
