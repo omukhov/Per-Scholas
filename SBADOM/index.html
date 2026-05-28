@@ -14,6 +14,18 @@
   </head>
   <body class="container">
     <form id="form">
+      <label for="colors">Choose a color:</label>
+      <select
+        class="form-select form-select-lg mb-3 w-25"
+        aria-label="Default select example"
+        name="colors"
+        id="colors"
+      >
+        <option value="red">Red</option>
+        <option value="#00bfff">Deep Sky Blue</option>
+        <option value="green">Green</option>
+        <option value="purple">Purple</option>
+      </select>
       <label for="sorts">Choose a sort:</label>
       <select
         class="form-select form-select-lg mb-3 w-25"
@@ -26,22 +38,21 @@
         <option value="merge">Merge sort</option>
         <option value="quick">Quick sort</option>
       </select>
+
       <div class="input-group mb-3">
         <span class="input-group-text">№</span>
         <input
           id="arraySize"
           class="w-25"
           type="number"
-          min="0"
-          placeholder="Enter array count from 1 to 20"
+          min="10"
+          placeholder="Enter array count from 10 to 30"
           max="20"
           class="form-control"
           aria-label="Number of arrays"
         />
       </div>
-      <button id="startBtn" type="button" class="btn btn-primary">
-        Calculate
-      </button>
+      <button type="button" class="btn btn-primary">Calculate</button>
       <div id="containerSort"></div>
     </form>
 

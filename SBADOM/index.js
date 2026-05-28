@@ -1,17 +1,37 @@
+// Cache at least one element using selectElementById.
 const container = document.getElementById("containerSort");
 const sortsSelect = document.getElementById("sorts");
-const startBtn = document.getElementById("startBtn");
+// Cache at least one element using querySelector or querySelectorAll.
+const startBtn = document.querySelector("button");
 const arraySizeInput = document.getElementById("arraySize");
-const sortName = document.createElement("div");
+const sortNameFragment = new DocumentFragment();
+const form = document.querySelector("form");
+const colorSelect = document.getElementById("colors");
+
+function changeColor() {
+  // Go up DOM (to form)
+  const form = colorSelect.parentNode;
+
+  // Get first element label
+  const label = form.firstElementChild;
+
+  // Get get next element select choise
+  const realSelect = label.nextElementSibling;
+
+  const bars = document.querySelectorAll(".bar");
+
+  bars.forEach((bar) => {
+    bar.style.background = realSelect.value;
+  });
+}
 
 function renderArray(arr) {
   container.innerHTML = "";
 
   for (let i = 0; i < arr.length; i++) {
     const bar = document.createElement("div");
-
+    changeColor();
     bar.classList.add("bar");
-
     bar.style.height = arr[i] + "px";
 
     container.appendChild(bar);
@@ -169,20 +189,22 @@ renderArray(arr);
 startBtn.addEventListener("click", () => {
   const selected = sortsSelect.value;
   const size = Number(arraySizeInput.value);
+  const sortName = document.createElement("div");
   sortName.textContent = `${selected} sort`;
   sortName.style.textAlign = "center";
   sortName.style.width = "100%";
   sortName.style.display = "block";
   sortName.style.marginTop = "20px";
   sortName.style.fontFamily = '"Courier New", Courier, monospace';
-  container.after(sortName);
+  sortNameFragment.append(sortName);
+  container.after(sortNameFragment);
 
-  if (size > 20) {
-    alert("Max 20 elements");
+  if (size > 30) {
+    alert("Max 30 elements");
     return;
   }
 
-  if (!size || size <= 0) {
+  if (!size || size <= 10) {
     alert("Enter valid number");
     return;
   }
