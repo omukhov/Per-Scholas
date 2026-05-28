@@ -4,9 +4,17 @@ const sortsSelect = document.getElementById("sorts");
 // Cache at least one element using querySelector or querySelectorAll.
 const startBtn = document.querySelector("button");
 const arraySizeInput = document.getElementById("arraySize");
-const sortNameFragment = new DocumentFragment();
 const form = document.querySelector("form");
 const colorSelect = document.getElementById("colors");
+const sortName = document.createElement("div");
+// Use the DocumentFragment interface or HTML templating with the cloneNode method to create templated content.
+
+const algorithms = {
+  bubble: bubbleSort,
+  selection: selectionSort,
+  merge: mergeSort,
+  quick: quickSort,
+};
 
 function changeColor() {
   // Go up DOM (to form)
@@ -20,20 +28,25 @@ function changeColor() {
 
   const bars = document.querySelectorAll(".bar");
 
+  // Iterate over a collection of elements to accomplish some task.
   bars.forEach((bar) => {
     bar.style.background = realSelect.value;
   });
 }
 
 function renderArray(arr) {
+  // Modify the HTML or text content of at least one element in response to user interaction using innerHTML, innerText, or textContent.
   container.innerHTML = "";
 
   for (let i = 0; i < arr.length; i++) {
+    // Create at least one element using createElement.
     const bar = document.createElement("div");
-    changeColor();
+    // Modify the style and/or CSS classes of an element in response to user interactions using the style or classList properties.
     bar.classList.add("bar");
     bar.style.height = arr[i] + "px";
+    changeColor();
 
+    // Use appendChild and/or prepend to add new elements to the DOM.
     container.appendChild(bar);
   }
 }
@@ -51,6 +64,45 @@ function generateRandomArray(size) {
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
+
+function addSortName(selected) {
+  sortName.textContent = `${selected} sort`;
+  sortName.style.textAlign = "center";
+  sortName.style.width = "100%";
+  sortName.style.display = "block";
+  sortName.style.marginTop = "20px";
+  sortName.style.fontFamily = '"Courier New", Courier, monospace';
+  container.after(sortName);
+}
+
+let arr = [100, 50, 300, 200, 150];
+
+renderArray(arr);
+
+startBtn.addEventListener("click", () => {
+  startBtn.disabled = true;
+
+  const selected = sortsSelect.value;
+  const size = Number(arraySizeInput.value);
+  addSortName(selected);
+
+  sortName.textContent = `${sortsSelect.value} sort`;
+
+  if (size > 30 || !size || size <= 10) {
+    alert("Invalid input");
+    startBtn.disabled = false;
+    return;
+  }
+
+  arr = generateRandomArray(size);
+  renderArray(arr);
+
+  const promise = algorithms[selected](arr);
+
+  promise.finally(() => {
+    startBtn.disabled = false;
+  });
+});
 
 async function bubbleSort(arr) {
   for (let i = 0; i < arr.length; i++) {
@@ -181,52 +233,3 @@ async function merge(arr, left, middle, right) {
     await sleep(100);
   }
 }
-
-let arr = [100, 50, 300, 200, 150];
-
-renderArray(arr);
-
-startBtn.addEventListener("click", () => {
-  const selected = sortsSelect.value;
-  const size = Number(arraySizeInput.value);
-  const sortName = document.createElement("div");
-  sortName.textContent = `${selected} sort`;
-  sortName.style.textAlign = "center";
-  sortName.style.width = "100%";
-  sortName.style.display = "block";
-  sortName.style.marginTop = "20px";
-  sortName.style.fontFamily = '"Courier New", Courier, monospace';
-  sortNameFragment.append(sortName);
-  container.after(sortNameFragment);
-
-  if (size > 30) {
-    alert("Max 30 elements");
-    return;
-  }
-
-  if (!size || size <= 10) {
-    alert("Enter valid number");
-    return;
-  }
-
-  arr = generateRandomArray(size);
-  renderArray(arr);
-
-  switch (selected) {
-    case "bubble":
-      bubbleSort(arr);
-      break;
-
-    case "selection":
-      selectionSort(arr);
-      break;
-
-    case "merge":
-      mergeSort(arr);
-      break;
-
-    case "quick":
-      quickSort(arr);
-      break;
-  }
-});
