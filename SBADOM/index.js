@@ -8,6 +8,7 @@ const form = document.querySelector("form");
 const colorSelect = document.getElementById("colors");
 const sortName = document.createElement("div");
 
+// Object with functions
 const algorithms = {
   bubble: bubbleSort,
   selection: selectionSort,
@@ -15,6 +16,7 @@ const algorithms = {
   quick: quickSort,
 };
 
+// Function for changing graph color
 function changeColor() {
   // Go up DOM (to form)
   const form = colorSelect.parentNode;
@@ -28,6 +30,7 @@ function changeColor() {
   return realSelect.value;
 }
 
+// Render graph
 function renderArray(arr) {
   // Modify the HTML or text content of at least one element in response to user interaction using innerHTML, innerText, or textContent.
   container.innerHTML = "";
@@ -51,6 +54,7 @@ function renderArray(arr) {
   container.appendChild(fragment);
 }
 
+// Generate random array, user would choose a size
 function generateRandomArray(size) {
   const arr = [];
 
@@ -61,11 +65,13 @@ function generateRandomArray(size) {
   return arr;
 }
 
+// Function for animation graph, without this, it will be Instantly
 function sleep(ms) {
   // Use at least two Browser Object Model (BOM) properties or methods.
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// Add sortName under graph
 function addSortName(selected) {
   sortName.textContent = `${selected} sort`;
   sortName.style.textAlign = "center";
@@ -76,6 +82,7 @@ function addSortName(selected) {
   container.after(sortName);
 }
 
+// Sizing graph
 let arr = [100, 50, 300, 200, 150];
 
 renderArray(arr);
@@ -106,13 +113,17 @@ startBtn.addEventListener("click", () => {
   arr = generateRandomArray(size);
   renderArray(arr);
 
+  // choose function dynamically, and waiting until function didn't finish
   const promise = algorithms[selected](arr);
 
+  // After finish every time button became not disabled
   promise.finally(() => {
     startBtn.disabled = false;
   });
 });
 
+// Sorting functions i got from google
+// Bubble sort
 async function bubbleSort(arr) {
   for (let i = 0; i < arr.length; i++) {
     for (let j = 0; j < arr.length - i - 1; j++) {
@@ -127,6 +138,7 @@ async function bubbleSort(arr) {
   }
 }
 
+// Selection sort
 async function selectionSort(arr) {
   for (let i = 0; i < arr.length; i++) {
     let minIndex = i;
@@ -145,6 +157,7 @@ async function selectionSort(arr) {
   }
 }
 
+// Quick sort
 async function quickSort(arr, left = 0, right = arr.length - 1) {
   if (left >= right) return;
 
@@ -181,6 +194,8 @@ async function partition(arr, left, right) {
   return i;
 }
 
+// Merge sort
+// Divide array for 2 parts
 async function mergeSort(arr, left = 0, right = arr.length - 1) {
   if (left >= right) return;
 
@@ -193,6 +208,7 @@ async function mergeSort(arr, left = 0, right = arr.length - 1) {
   await merge(arr, left, middle, right);
 }
 
+// Get 2 parts of array and combine them
 async function merge(arr, left, middle, right) {
   const leftArray = arr.slice(left, middle + 1);
 
