@@ -1,23 +1,20 @@
-// Import Link from React Router.
-// Link returns the user home without refreshing the page.
-import { Link } from "react-router-dom";
 
-// NotFound appears when the URL does not match
-// any route defined in App.jsx.
-export default function NotFound() {
-  return (
-    <main className="not-found-page">
-      {/* 404 is the standard code for a missing webpage */}
-      <h1>404</h1>
+import { Link } from "react-router";
 
-      <h2>Page Not Found</h2>
+/* Step 5: File-Based Assignment & Component Collaboration - Pages: NotFound.jsx	Fallback 404 error page. Contains a link to return to Home.jsx. */
 
-      <p>
-        Sorry, the page you are looking for does not exist.
-      </p>
+function NotFound() {
 
-      {/* Return the user to the home page */}
-      <Link to="/">Return to Home</Link>
-    </main>
-  );
+    return (
+
+        <div className="not-found">
+
+            <h1>404 - Page Not Found</h1>
+            <p>The page you are looking for does not exist or has been moved.</p>
+            <Link to="/">Return to Home</Link>
+
+        </div>
+
+    )
+
 }
