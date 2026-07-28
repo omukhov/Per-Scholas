@@ -2,7 +2,7 @@ import "./styles/App.css";
 import { useEffect, useState } from "react";
 import { getItemDetails, getItems } from "./api.js";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useTheme } from "./ThemeContext";
+import { useTheme } from "./components/ThemeContext.jsx";
 
 function App() {
   const [items, setItems] = useState([]);
@@ -30,7 +30,10 @@ function App() {
           <button onClick={toggleTheme}>Change Theme</button>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/favorites" element={<Favorites />} />
+            <Route
+              path="/favorites"
+              element={<Favorites favoriteItems={favoriteItems} />}
+            />
             <Route path="/items/:id" element={<ItemDetails />} />
             <Route path="/not-found" element={<NotFound />} />
           </Routes>
