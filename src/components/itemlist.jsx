@@ -3,7 +3,7 @@ import Item from './Item';
 const ItemList = ({ items = [], onAddToFavorites}) => {
     if (!items || items.length === 0) {
         return (
-            <div></div> className="no-items-message"
+            <div className="no-items-message">
             <p>No Items found matching your criteria</p>
             </div>
         )
@@ -21,5 +21,5 @@ const ItemList = ({ items = [], onAddToFavorites}) => {
             }
         </div>
     )
-}
+};
 export default ItemList;
