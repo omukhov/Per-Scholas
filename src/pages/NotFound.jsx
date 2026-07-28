@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import "../styles/notfound.css"
 
 /* Step 5: File-Based Assignment & Component Collaboration - Pages: NotFound.jsx	Fallback 404 error page. Contains a link to return to Home.jsx. */
 
