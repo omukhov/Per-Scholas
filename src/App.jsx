@@ -1,8 +1,9 @@
 import "./styles/App.css";
 import { useEffect, useState } from "react";
 import { getItemDetails, getItems } from "./api.js";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router";
 import { useTheme } from "./components/ThemeContext.jsx";
+import Nav from "./components/Nav.jsx";
 
 function App() {
   const [items, setItems] = useState([]);
@@ -28,11 +29,20 @@ function App() {
       <BrowserRouter>
         <div className={theme}>
           <button onClick={toggleTheme}>Change Theme</button>
+          <Nav />
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route
+              path="/"
+              element={<Home query={query} setQuery={setQuery} />}
+            />
             <Route
               path="/favorites"
-              element={<Favorites favoriteItems={favoriteItems} />}
+              element={
+                <Favorites
+                  favoriteItems={favoriteItems}
+                  setFavoriteItems={setFavoriteItems}
+                />
+              }
             />
             <Route path="/items/:id" element={<ItemDetails />} />
             <Route path="/not-found" element={<NotFound />} />
