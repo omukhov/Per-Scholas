@@ -1,12 +1,14 @@
 import "./styles/App.css";
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import { getItemDetails, getItems } from "./api.js";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useTheme } from "./ThemeContext";
 
 function App() {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState("");
-  const ThemeContext = createContext();
+  const [favoriteItems, setFavoriteItems] = useState([]);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -24,12 +26,15 @@ function App() {
   return (
     <>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={} />
-          <Route path="/favorites" element={} />
-          <Route path="/items/:id" element={} />
-          <Route path="/not-found" element={} />
-        </Routes>
+        <div className={theme}>
+          <button onClick={toggleTheme}>Change Theme</button>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/items/:id" element={<ItemDetails />} />
+            <Route path="/not-found" element={<NotFound />} />
+          </Routes>
+        </div>
       </BrowserRouter>
     </>
   );
