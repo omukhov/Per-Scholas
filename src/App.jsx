@@ -1,12 +1,14 @@
 import "./styles/App.css";
 import { useEffect, useState } from "react";
 import { getItemDetails, getItems } from "./api.js";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useTheme } from "./ThemeContext";
 
 function App() {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState("");
-  // const [itemId, setItemId] = useState(null);
-  // const [selectedItem, setSelectedItem] = useState(null);
+  const [favoriteItems, setFavoriteItems] = useState([]);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -21,20 +23,21 @@ function App() {
     fetchItems();
   }, [query]);
 
-  // useEffect(() => {
-  //   const fetchItemDetails = async () => {
-  //     try {
-  //       const itemDetails = await getItemDetails(itemId);
-  //       setSelectedItem(itemDetails);
-  //     } catch (err) {
-  //       console.error(err);
-  //     }
-  //   };
-
-  //   fetchItemDetails();
-  // }, []);
-
-  return <></>;
+  return (
+    <>
+      <BrowserRouter>
+        <div className={theme}>
+          <button onClick={toggleTheme}>Change Theme</button>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/favorites" element={<Favorites />} />
+            <Route path="/items/:id" element={<ItemDetails />} />
+            <Route path="/not-found" element={<NotFound />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+    </>
+  );
 }
 
 export default App;
