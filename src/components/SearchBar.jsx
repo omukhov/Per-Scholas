@@ -1,15 +1,15 @@
 import { useState } from "react";
 
-function SearchBar({ onSearch }) {
-  // This state stores the words entered in the search box
-  const [searchTerm, setSearchTerm] = useState("");
+function SearchBar({ query = "", setQuery }) {
+  // Store what the user types before submitting the search
+  const [searchTerm, setSearchTerm] = useState(query);
 
   function handleSubmit(event) {
-    // Prevent the form from refreshing the browser page
+    // Prevent the browser from refreshing the page
     event.preventDefault();
 
-    // Send the search words to the parent component
-    onSearch(searchTerm);
+    // Update the query stored in App.jsx
+    setQuery(searchTerm.trim());
   }
 
   return (
