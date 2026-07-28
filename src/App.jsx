@@ -1,12 +1,12 @@
 import "./styles/App.css";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import { getItemDetails, getItems } from "./api.js";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 function App() {
   const [items, setItems] = useState([]);
   const [query, setQuery] = useState("");
-  // const [itemId, setItemId] = useState(null);
-  // const [selectedItem, setSelectedItem] = useState(null);
+  const ThemeContext = createContext();
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -21,20 +21,18 @@ function App() {
     fetchItems();
   }, [query]);
 
-  // useEffect(() => {
-  //   const fetchItemDetails = async () => {
-  //     try {
-  //       const itemDetails = await getItemDetails(itemId);
-  //       setSelectedItem(itemDetails);
-  //     } catch (err) {
-  //       console.error(err);
-  //     }
-  //   };
-
-  //   fetchItemDetails();
-  // }, []);
-
-  return <></>;
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={} />
+          <Route path="/favorites" element={} />
+          <Route path="/items/:id" element={} />
+          <Route path="/not-found" element={} />
+        </Routes>
+      </BrowserRouter>
+    </>
+  );
 }
 
 export default App;
