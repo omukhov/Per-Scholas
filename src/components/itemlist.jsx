@@ -13,9 +13,9 @@ const ItemList = ({ items = [], onAddToFavorites}) => {
             className="item-ist-container"
             {
                 items.map((singleItem) => (
-                    <item
+                    <Item
                     key={singleItem.id}
-                    item={singleItem}
+                    Item={singleItem}
                     onAddToFavorites={onAddToFavorites} />
                 ))
             }
