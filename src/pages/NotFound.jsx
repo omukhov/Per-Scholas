@@ -1,3 +1,4 @@
+
 import { Link } from "react-router";
 import "../styles/notfound.css"
 
@@ -18,5 +19,3 @@ function NotFound() {
     )
 
 }
-
-export default NotFound;
