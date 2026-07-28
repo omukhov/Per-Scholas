@@ -1,3 +1,4 @@
+
 import { Link } from "react-router";
 
 /* Step 5: File-Based Assignment & Component Collaboration - Pages: NotFound.jsx	Fallback 404 error page. Contains a link to return to Home.jsx. */
@@ -17,5 +18,3 @@ function NotFound() {
     )
 
 }
-
-export default NotFound;
