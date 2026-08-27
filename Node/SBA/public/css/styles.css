@@ -1,0 +1,31 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+h1 {
+  color: #e3350d;
+}
+
+code {
+  background: #f4f4f4;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.endpoint {
+  background: #fafafa;
+  border-left: 4px solid #e3350d;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.pokemon-type {
+  text-decoration: none;
+  color: #000;
+}

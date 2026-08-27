@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <h1 class="mt-5">Pokemon API</h1>
+
+  <p>This is a simple REST API for managing Pokemons, Trainers and Types.</p>
+
+  <h2>Pokemon Endpoints</h2>
+
+  <div class="endpoint">
+    <p><code>GET /pokemons</code> — get all pokemons</p>
+    <p><code>GET /pokemons/:id</code> — get pokemon by id</p>
+    <p><code>POST /pokemons/new</code> — create new pokemon</p>
+    <p><code>PATCH /pokemons/:id</code> — update pokemon</p>
+    <p><code>DELETE /pokemons/:id</code> — delete pokemon</p>
+
+    <hr />
+
+    <p><code>GET /pokemons?type=1</code> — get pokemons by type</p>
+  </div>
+
+  <h2>Trainer Endpoints</h2>
+
+  <div class="endpoint">
+    <p><code>GET /trainers</code> — get all trainers</p>
+    <p><code>GET /trainers/:id</code> — get trainer by id</p>
+  </div>
+
+  <h2>Type Endpoints</h2>
+
+  <div class="endpoint">
+    <p><code>GET /types</code> — get all types</p>
+  </div>
+
+  <h2>Notes</h2>
+  <ul>
+    <li>All data is stored in memory (mock data)</li>
+    <li>No database is used</li>
+    <li>Supports JSON requests only</li>
+    <li>Types are shared across all pokemons</li>
+  </ul>
+</div>
+
+<%- include('partials/footer') %>
