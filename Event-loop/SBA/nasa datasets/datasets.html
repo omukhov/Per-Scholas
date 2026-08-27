@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.13.2/dist/axios.min.js"></script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <title>Document</title>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <a class="navbar-brand p-3" href="../index.html">NASA</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-toggle="collapse"
+        data-target="#navbarNav"
+        aria-controls="navbarNav"
+        aria-expanded="false"
+        aria-label="Toggle navigation"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item active">
+            <a class="nav-link" href="../nasa datasets/datasets.html"
+              >Nasa datasets</a
+            >
+          </li>
+          <li class="nav-item active">
+            <a class="nav-link" href="../apod/apod.html"
+              >Apod (Astronomy picture of day)</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../epic/epic.html"
+              >EPIC (Earth Polychromatic Imaging Camera)</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div
+      id="loader"
+      class="d-flex justify-content-center align-items-center vh-100"
+    >
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+    <div class="container mt-5">
+      <div id="cardsContainer" class="row g-3"></div>
+    </div>
+    <script type="module" src="./datasets.js"></script>
+  </body>
+</html>
