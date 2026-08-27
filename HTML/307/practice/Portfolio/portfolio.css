@@ -1,0 +1,184 @@
+body {
+    color: #fff;
+    background-color: #000;
+}
+
+
+/* =======================
+   CONTACTS SECTION
+======================= */
+.contacts {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 30px;
+    margin-top: 30px;
+    gap: 20px;
+}
+
+.contacts a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* =======================
+   PORTFOLIO SECTION
+======================= */
+
+.portfolio {
+    background-color: #3e3e42;
+    padding: 20px;
+}
+
+.portfolio h4{
+    color: #4682B4;
+    font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.portfolio h1 {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
+
+.text {
+    color: #A9A9A9;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+
+/* =======================
+   SKILLS SECTION
+======================= */
+.fill-frontend {
+  height: 100%;
+  background-color: #4caf50;
+  width: 0;
+  animation: fillAnimation 1.5s ease forwards;
+}
+
+.frontend {
+  --percent: 70%;
+}
+
+.fill-backend {
+  height: 100%;
+  background-color: red;
+  width: 0;
+  animation: fillAnimation 1.5s ease forwards;
+}
+
+.backend {
+    --percent: 40%;
+}
+
+.fill-git {
+  height: 100%;
+  background-color: blue;
+  width: 0;
+  animation: fillAnimation 1.5s ease forwards;
+}
+
+.git {
+  --percent: 60%;
+}
+
+.fill-sql {
+  height: 100%;
+  background-color: green;
+  width: 0;
+  animation: fillAnimation 1.5s ease forwards;
+}
+
+.sql {
+  --percent: 30%;
+}
+
+@keyframes fillAnimation {
+  to {
+    width: var(--percent);
+  }
+}
+
+.skills-wrapper {
+  padding-left: 40px;
+}
+
+
+/* =======================
+   LANGUAGE SKILLS SECTION
+======================= */
+.circles {
+  display: flex;
+  gap: 6px;
+}
+
+.circle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #ddd;
+}
+
+.circle.filled {
+  background-color: #4caf50;
+}
+
+:root {
+  --primary-color: #007bff;
+}
+
+.square-box {
+  width: 30px;
+  height: 30px;
+  background-color: var(--primary-color);
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 4px;
+}
+
+.square-box i {
+  color: white;    
+  font-size: 14px;   
+}
+
+/* =======================
+   EMPLOYMENT SECTION
+======================= */
+
+.section-name {
+  height: 30px;
+  border-radius: 4px;
+  background-color: grey;
+  width: 100%;
+  display: flex;
+}
+
+.employment-title {
+  font-size: 16pt;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.employment-position {
+  font-size: 12pt;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: grey;
+}
+
+.tech-stacks-list {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14pt;
+  color: #80DAEB;
+}
+
+.education {
+  color: #5F9EA0;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 15pt;
+}

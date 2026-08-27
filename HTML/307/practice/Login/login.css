@@ -1,0 +1,66 @@
+body {
+    display: flex;
+    justify-content: center;
+}
+
+form {
+    width: 200px;
+    height: 40vh;
+    border: 1px solid #000;
+    box-shadow: 4px 4px 4px grey;
+    margin: 20px;
+    padding: 40px;
+    background-color: lightgray;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.img {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+img {
+    width: 60px;
+    height: 60px;
+}
+
+@media screen and (max-width: 320px) {
+  form {
+    width: 180px;
+    margin: 0;
+  }
+}
+
+div {
+    margin: 10px 0;
+}
+
+div input {
+    width: 150px;
+    height: 30px;
+    background-color: #C0C0C0;
+    text-align: center;
+}
+
+.button {
+    text-align: center;
+}
+
+div button {
+    width: 170px;
+    height: 35px;
+    background-color: blue;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+div a {
+    color: orange;
+    text-decoration: none;
+}
