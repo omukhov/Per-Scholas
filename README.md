@@ -14,6 +14,7 @@ MongoDB
 React
 
 ## Repository Structure
+```text
 Per-Scholas/
 ├── HTML/
 ├── basic-js/
@@ -22,6 +23,7 @@ Per-Scholas/
 ├── Node/
 ├── Mongodb/
 └── React/
+```
 
 ## Purpose
 
